@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: system-ui, sans-serif; width: 360px; margin: 0; padding: 0; background: #f9fafb; color: #111827; }
+    h2 { margin: 0; padding: 14px 16px; background: #fff; border-bottom: 1px solid #e5e7eb; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .content { padding: 16px; }
+
+    .stats { display: flex; gap: 10px; margin-bottom: 16px; }
+    .stat-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 6px; flex: 1; text-align: center; }
+    .stat-num { font-size: 20px; font-weight: 700; }
+    .stat-label { font-size: 10px; color: #6b7280; text-transform: uppercase; font-weight: 600; margin-top: 4px; }
+    .text-rose { color: #e11d48; } .text-amber { color: #f59e0b; } .text-blue { color: #3b82f6; }
+
+    .options { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+    label { font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    input[type="checkbox"] { accent-color: #4f46e5; width: 16px; height: 16px; }
+    .hint { font-size: 10px; color: #9ca3af; margin-left: auto; }
+
+    .btn-row { display: flex; gap: 8px; }
+    button { padding: 12px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: background 0.2s; }
+    #copy-btn { flex: 1; background: #4f46e5; color: white; }
+    #copy-btn:hover { background: #4338ca; }
+    #copy-btn.copied { background: #059669; }
+    #clear-btn { background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; padding: 12px 14px; }
+    #clear-btn:hover { background: #e5e7eb; }
+  </style>
+</head>
+<body>
+  <h2>🐞 AI Debug Companion</h2>
+  <div class="content">
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num text-rose" id="error-count">-</div>
+        <div class="stat-label">Errors</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num text-amber" id="network-count">-</div>
+        <div class="stat-label">Network</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num text-blue" id="action-count">-</div>
+        <div class="stat-label">Actions</div>
+      </div>
+    </div>
+
+    <div class="options">
+      <label><input type="checkbox" id="inc-errors" checked> Errors &amp; Console Logs</label>
+      <label><input type="checkbox" id="inc-network" checked> Network Issues</label>
+      <label><input type="checkbox" id="inc-actions" checked> User Actions (clicks + navigation)</label>
+      <label><input type="checkbox" id="inc-storage"> localStorage</label>
+      <label><input type="checkbox" id="inc-session"> sessionStorage</label>
+      <label><input type="checkbox" id="inc-dom"> DOM Snapshot <span class="hint">⚠️ Large</span></label>
+    </div>
+
+    <div class="btn-row">
+      <button id="copy-btn">Copy Context for AI</button>
+      <button id="clear-btn">Clear Logs</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
